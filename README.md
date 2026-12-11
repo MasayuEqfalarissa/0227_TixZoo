@@ -45,3 +45,17 @@ Di Week 12 saya yaitu revisi dan finalisasi dokumen SRS **TixZoo**
 - Memperbaiki **ERD**: *Booking* dan *Feedback* dijadikan relasi (bukan entitas), serta menambahkan entitas **Satwa** sehingga terdapat 4 entitas utama (**User**, **Zone**, **Satwa**, **Ticket**).
 - Memperbarui **RAT** menjadi 7 tabel (penambahan tabel **Satwa** dan **Booking_Detail**) dan menambahkan **Kamus Data** (Subbab 6.3).
 
+## Minggu 5
+### Ringkasan Week 13 (11-12-2026)
+Di Week 13 saya mulai mengerjakan **backend (REST API)** TixZoo menggunakan **Node.js**, **Express**, **Sequelize**, dan **MySQL**. Semua endpoint sudah saya uji pakai **Postman**. 
+
+- Setup awal project: membuat repository API dan `.gitignore` (f2f4ce7), lalu setup struktur folder `src`, koneksi database, dan server Express (69937d2).
+- Membuat **7 tabel database** sesuai RAT dan Kamus Data di SRS: tabel **user** (c0672d8), **zone** dan **satwa** (13741b0), **ticket** (39a7d64), **booking** dan **booking_detail** (f40d27d), serta **feedback** (0263b5e).
+- Membuat **seeder** data awal berisi akun admin, tiket Anak dan Dewasa, zona, dan satwa (46a70d5).
+- Fitur **Autentikasi & Manajemen Akun**: register pengunjung (8a1476e), login dengan *access token* dan *refresh token* (316357d), refresh token (383d127), logout (a0e73d0), serta middleware token & role dan ubah profil (3af0487).
+- Fitur **Manajemen Zona & Area Satwa**: lihat, cari, dan detail zona (b625904), serta tambah, ubah, dan hapus zona oleh admin (c56b5cc).
+- Fitur **Manajemen Jenis Tiket**: lihat tiket dan cek ketersediaan per tanggal hari ini sampai H+10 (de244d7), serta tambah, ubah, dan hapus tiket oleh admin (23ff3f0).
+- Fitur **Pemesanan Tiket**: pesan tiket dan simulasi pembayaran dengan e-ticket QR Code (35a178a), riwayat dan detail pesanan (4fca38c), reschedule dan batalkan pesanan (c0cabbc), serta pantau transaksi oleh admin dengan filter tanggal dan status (68b843c).
+- Fitur **Ulasan & Rating**: kirim dan baca ulasan, admin hanya bisa membaca (258ac2f).
+- Membuat **README API** dan `.env.example` (7dcfddd).
+
