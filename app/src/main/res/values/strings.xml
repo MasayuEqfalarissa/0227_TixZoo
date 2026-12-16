@@ -1,3 +1,255 @@
 <resources>
     <string name="app_name">TixZoo</string>
+    <string name="tagline">Jelajahi • Pesan • Nikmati</string>
+
+    <!-- ===== Umum ===== -->
+    <string name="memuat">Memuat data…</string>
+    <string name="btn_simpan">Simpan</string>
+    <string name="btn_batal">Batal</string>
+    <string name="btn_ya">Ya</string>
+    <string name="btn_kembali">Kembali</string>
+    <string name="btn_coba_lagi">Coba Lagi</string>
+    <string name="btn_ubah">Ubah</string>
+    <string name="btn_hapus">Hapus</string>
+    <string name="btn_kirim">Kirim</string>
+    <string name="btn_konfirmasi">Konfirmasi</string>
+    <string name="btn_pilih">Pilih</string>
+    <string name="lihat_semua">Lihat Semua</string>
+    <string name="label_status">Status</string>
+    <string name="error_koneksi">Gagal terhubung ke server. Periksa koneksi internet Anda.</string>
+    <string name="error_umum">Terjadi kesalahan, silakan coba lagi</string>
+    <string name="sesi_berakhir">Sesi Anda telah berakhir, silakan login kembali</string>
+
+    <!-- ===== Navigasi bawah ===== -->
+    <string name="nav_beranda">Beranda</string>
+    <string name="nav_zona">Zona</string>
+    <string name="nav_tiket">Tiket</string>
+    <string name="nav_riwayat">Riwayat</string>
+    <string name="nav_profil">Profil</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_transaksi">Transaksi</string>
+    <string name="nav_ulasan">Ulasan</string>
+
+    <!-- ===== Deskripsi ikon & gambar (aksesibilitas) ===== -->
+    <string name="cd_logo">Logo TixZoo</string>
+    <string name="cd_gambar_selamat_datang">Gambar satwa kebun binatang di belakang papan kayu</string>
+    <string name="cd_kembali">Kembali</string>
+    <string name="cd_profil">Profil</string>
+    <string name="cd_kontak">Informasi Kontak</string>
+    <string name="cd_cari">Cari</string>
+    <string name="cd_pilih_tanggal">Pilih tanggal</string>
+    <string name="cd_hapus_filter_tanggal">Hapus filter tanggal</string>
+    <string name="cd_tampilkan_password">Tampilkan password</string>
+    <string name="cd_sembunyikan_password">Sembunyikan password</string>
+    <string name="cd_gambar_zona">Gambar %1$s</string>
+    <string name="cd_tambah_jumlah">Tambah %1$s</string>
+    <string name="cd_kurangi_jumlah">Kurangi %1$s</string>
+    <string name="cd_ubah_item">Ubah %1$s</string>
+    <string name="cd_hapus_item">Hapus %1$s</string>
+    <string name="cd_bintang">%1$d bintang</string>
+    <string name="cd_rating">Rating %1$d dari 5</string>
+    <string name="cd_qr_code">QR Code e-ticket</string>
+
+    <!-- ===== Selamat Datang & Panduan Penggunaan (SRS 2.6) ===== -->
+    <string name="btn_mulai_sekarang">Mulai Sekarang</string>
+    <string name="btn_lanjut">Lanjut</string>
+    <string name="btn_lewati">Lewati</string>
+    <string name="judul_panduan">Panduan Penggunaan</string>
+    <string name="judul_panduan_1">Lihat Zona &amp; Cek Tiket</string>
+    <string name="judul_panduan_2">Pesan Tiket &amp; Simpan E-Ticket</string>
+    <string name="panduan_1">Lihat informasi zona, satwa, jam operasional, dan jadwal atraksi di menu Zona &amp; Satwa.</string>
+    <string name="panduan_2">Cek harga dan sisa kuota tiket per tanggal di menu Jenis Tiket.</string>
+    <string name="panduan_3">Pesan tiket di menu Pesan Tiket, lalu lakukan simulasi pembayaran untuk mendapatkan e-ticket QR Code.</string>
+    <string name="panduan_4">Lihat e-ticket, reschedule, atau batalkan pesanan di menu Riwayat Pesanan.</string>
+
+    <!-- ===== Login & Registrasi (REQ-AUTH-01–07) ===== -->
+    <string name="judul_login">Login</string>
+    <string name="subjudul_login">Masuk ke akun TixZoo Anda</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="hint_email">contoh@email.com</string>
+    <string name="hint_password_login">Masukkan password</string>
+    <string name="btn_login">Login</string>
+    <string name="belum_punya_akun">Belum punya akun?</string>
+    <string name="btn_ke_register">Daftar di sini</string>
+    <string name="judul_register">Registrasi Akun</string>
+    <string name="label_nama">Nama Lengkap</string>
+    <string name="label_no_telepon">Nomor Telepon</string>
+    <string name="hint_nama">Nama lengkap</string>
+    <string name="hint_no_telepon">08xxxxxxxxxx</string>
+    <string name="hint_password_register">Buat password</string>
+    <string name="bantuan_no_telepon">Hanya angka, maksimal 15 digit</string>
+    <string name="btn_daftar">Daftar</string>
+    <string name="sudah_punya_akun">Sudah punya akun?</string>
+    <string name="btn_ke_login">Login di sini</string>
+    <string name="error_login_kosong">Email dan password wajib diisi</string>
+    <string name="error_register_kosong">Nama, email, nomor telepon, dan password wajib diisi</string>
+    <string name="error_format_email">Format email tidak valid</string>
+    <string name="error_format_telepon">Nomor telepon hanya boleh berisi angka (maksimal 15 digit)</string>
+
+    <!-- ===== Ubah Profil & Logout (REQ-AUTH-08, 09) ===== -->
+    <string name="judul_profil">Ubah Profil</string>
+    <string name="label_password_baru">Password Baru</string>
+    <string name="hint_password_baru">Kosongkan jika tidak diubah</string>
+    <string name="info_profil_pengunjung">Pengunjung dapat mengubah nama, nomor telepon, dan password</string>
+    <string name="info_profil_admin">Admin dapat mengubah email dan password</string>
+    <string name="format_info_akun">%1$s · %2$s</string>
+    <string name="error_profil_kosong_pengunjung">Isi minimal satu data: nama, nomor telepon, atau password</string>
+    <string name="error_profil_kosong_admin">Isi minimal satu data: email atau password</string>
+    <string name="btn_logout">Logout</string>
+    <string name="judul_konfirmasi_logout">Logout</string>
+    <string name="pesan_konfirmasi_logout">Apakah Anda yakin ingin keluar dari akun?</string>
+
+    <!-- ===== Halaman Utama Pengunjung ===== -->
+    <string name="sapaan_beranda">Selamat datang, %1$s</string>
+    <string name="judul_hero">Jelajahi Dunia Satwa!</string>
+    <string name="subjudul_hero">Pengalaman seru menanti di TixZoo</string>
+    <string name="menu_zona">Zona &amp; Satwa</string>
+    <string name="menu_jenis_tiket">Jenis Tiket</string>
+    <string name="menu_pesan_tiket">Pesan Tiket</string>
+    <string name="menu_riwayat">Riwayat Pesanan</string>
+    <string name="menu_kontak">Informasi Kontak</string>
+
+    <!-- ===== Zona & Satwa (REQ-ZONE) ===== -->
+    <string name="judul_zona">Zona &amp; Satwa</string>
+    <string name="hint_cari_zona">Cari nama zona</string>
+    <string name="zona_tidak_ditemukan">Zona tidak ditemukan</string>
+    <string name="judul_detail_zona">Detail Zona</string>
+    <string name="label_deskripsi">Deskripsi</string>
+    <string name="label_jam_operasional">Jam Operasional</string>
+    <string name="label_jadwal_atraksi">Jadwal Atraksi</string>
+    <string name="label_daftar_satwa">Daftar Satwa</string>
+    <string name="satwa_kosong">Belum ada data satwa</string>
+    <string name="jadwal_atraksi_kosong">Belum ada jadwal atraksi</string>
+
+    <!-- ===== Ulasan & Rating (REQ-FDBK) ===== -->
+    <string name="judul_ulasan">Ulasan Pengunjung</string>
+    <string name="ulasan_kosong">Belum ada ulasan</string>
+    <string name="judul_beri_ulasan">Beri Rating &amp; Ulasan</string>
+    <string name="label_rating">Rating</string>
+    <string name="label_tulis_ulasan">Tulis ulasan Anda</string>
+    <string name="label_filter_zona">Filter Zona</string>
+    <string name="filter_semua">Semua</string>
+    <string name="info_ulasan_admin">Admin hanya membaca ulasan, tanpa ubah atau hapus.</string>
+    <string name="error_rating_kosong">Rating wajib dipilih</string>
+    <string name="error_ulasan_kosong">Ulasan tidak boleh kosong</string>
+
+    <!-- ===== Tanggal & DatePicker ===== -->
+    <string name="label_tanggal_kunjungan">Tanggal Kunjungan</string>
+    <string name="btn_pilih_tanggal_kunjungan">Pilih tanggal kunjungan</string>
+    <string name="btn_pilih_tanggal">Pilih tanggal</string>
+    <string name="info_rentang_tanggal">Tanggal kunjungan dapat dipilih mulai hari ini hingga H+10</string>
+    <string name="error_tanggal_kosong">Tanggal kunjungan wajib diisi</string>
+    <string name="error_tanggal_rentang">Tanggal kunjungan hanya bisa dipilih dari hari ini sampai H+10</string>
+
+    <!-- ===== Jenis Tiket (REQ-TIX) ===== -->
+    <string name="judul_jenis_tiket">Jenis Tiket</string>
+    <string name="tiket_anak">Tiket Anak</string>
+    <string name="tiket_dewasa">Tiket Dewasa</string>
+    <string name="label_anak">Anak</string>
+    <string name="label_dewasa">Dewasa</string>
+    <string name="label_harga">Harga</string>
+    <string name="label_kuota_harian">Kuota Harian</string>
+    <string name="label_terpesan">Terpesan</string>
+    <string name="label_sisa_kuota">Sisa Kuota</string>
+    <string name="status_tersedia">Tersedia</string>
+    <string name="status_kuota_habis">Kuota Habis</string>
+    <string name="tiket_kosong">Belum ada jenis tiket</string>
+    <string name="prefix_rupiah">Rp</string>
+
+    <!-- ===== Pesan Tiket & Simulasi Pembayaran (REQ-BOOK-01, 02, 03, 06) ===== -->
+    <string name="judul_pesan_tiket">Pesan Tiket</string>
+    <string name="bantuan_pemesanan">Pilih tanggal kunjungan, isi jumlah Tiket Anak dan/atau Tiket Dewasa, lalu tekan Pesan Sekarang.</string>
+    <string name="label_total_harga">Total Harga</string>
+    <string name="btn_pesan_sekarang">Pesan Sekarang</string>
+    <string name="format_harga_sisa">%1$s · Sisa Kuota %2$d</string>
+    <string name="format_rincian_tiket">%1$d × %2$s</string>
+    <string name="error_minimal_tiket">Minimal pesan 1 tiket</string>
+    <string name="judul_pembayaran">Simulasi Pembayaran</string>
+    <string name="bantuan_pembayaran">Ini adalah simulasi pembayaran. Tekan Bayar Sekarang untuk menyelesaikan pembayaran dan menerima e-ticket QR Code.</string>
+    <string name="btn_bayar_sekarang">Bayar Sekarang</string>
+    <string name="label_status_pembayaran">Status Pembayaran</string>
+    <string name="label_status_pesanan">Status Pesanan</string>
+
+    <!-- ===== Riwayat, E-Ticket, Reschedule, Batalkan (REQ-BOOK-04, 05) ===== -->
+    <string name="judul_riwayat">Riwayat Pesanan</string>
+    <string name="riwayat_kosong">Belum ada riwayat pesanan</string>
+    <string name="judul_detail_pesanan">Detail Pesanan</string>
+    <string name="label_kode_pesanan">Kode Pesanan</string>
+    <string name="format_pesanan">Pesanan #%1$d</string>
+    <string name="format_kode_pesanan">#%1$d</string>
+    <string name="format_jumlah_tiket">%1$d %2$s</string>
+    <string name="judul_eticket">E-Ticket</string>
+    <string name="pembayaran_berhasil">Pembayaran Berhasil!</string>
+    <string name="info_eticket">Tunjukkan QR Code ini kepada petugas di pintu masuk</string>
+    <string name="eticket_belum_tersedia">E-ticket tersedia setelah pembayaran Lunas</string>
+    <string name="btn_reschedule">Reschedule</string>
+    <string name="judul_reschedule">Reschedule Pesanan</string>
+    <string name="label_tanggal_baru">Tanggal Kunjungan Baru</string>
+    <string name="error_tanggal_sama">Tanggal baru sama dengan tanggal kunjungan saat ini</string>
+    <string name="btn_batalkan_pesanan">Batalkan Pesanan</string>
+    <string name="judul_konfirmasi_batal">Batalkan Pesanan</string>
+    <string name="pesan_konfirmasi_batal">Apakah Anda yakin ingin membatalkan pesanan ini?</string>
+
+    <!-- ===== Informasi Kontak (SRS 2.6) ===== -->
+    <string name="judul_kontak">Informasi Kontak</string>
+    <string name="deskripsi_kontak">Hubungi layanan pelanggan kebun binatang jika mengalami kendala saat menggunakan aplikasi.</string>
+    <string name="label_kontak_telepon">Telepon</string>
+    <string name="label_kontak_email">Email</string>
+    <string name="label_kontak_jam">Jam Layanan</string>
+    <string name="isi_kontak_telepon">(0274) 123456</string>
+    <string name="isi_kontak_email">cs@tixzoo.id</string>
+    <string name="isi_kontak_jam">Setiap hari, 08.00 - 17.00 WIB</string>
+
+    <!-- ===== Dashboard Admin ===== -->
+    <string name="judul_dashboard_admin">Dashboard Admin</string>
+    <string name="sapaan_admin">Selamat Datang, Admin</string>
+    <string name="info_dashboard_admin">Kelola operasional TixZoo dengan mudah</string>
+    <string name="menu_manajemen_zona">Manajemen Zona</string>
+    <string name="menu_manajemen_tiket">Manajemen Tiket</string>
+    <string name="menu_pantau_transaksi">Pantau Transaksi</string>
+    <string name="menu_ulasan">Ulasan</string>
+    <string name="desk_manajemen_zona">Tambah, ubah, dan hapus zona &amp; satwa</string>
+    <string name="desk_manajemen_tiket">Harga, kuota harian, dan sisa kuota</string>
+    <string name="desk_pantau_transaksi">Status dan filter transaksi pesanan</string>
+    <string name="desk_ulasan">Baca rating &amp; ulasan pengunjung</string>
+
+    <!-- ===== Manajemen Zona (REQ-ZONE-03, 04) ===== -->
+    <string name="judul_manajemen_zona">Manajemen Zona</string>
+    <string name="btn_tambah_zona">Tambah Zona</string>
+    <string name="judul_tambah_zona">Tambah Zona</string>
+    <string name="judul_ubah_zona">Ubah Zona</string>
+    <string name="label_nama_zona">Nama Zona</string>
+    <string name="label_nama_satwa">Nama Satwa</string>
+    <string name="label_jenis_satwa">Jenis Satwa</string>
+    <string name="label_deskripsi_satwa">Deskripsi Satwa</string>
+    <string name="btn_tambah_satwa">Tambah Satwa</string>
+    <string name="format_satwa_ke">Satwa %1$d</string>
+    <string name="format_jumlah_satwa">%1$d satwa</string>
+    <string name="error_zona_kosong">Nama zona, deskripsi, dan jam operasional wajib diisi</string>
+    <string name="error_satwa_kosong">Setiap satwa wajib memiliki nama satwa dan jenis satwa</string>
+    <string name="judul_konfirmasi_hapus_zona">Hapus Zona</string>
+    <string name="pesan_konfirmasi_hapus_zona">Apakah Anda yakin ingin menghapus zona ini?</string>
+
+    <!-- ===== Manajemen Tiket (REQ-TIX-02, 03, 04, 06, 07) ===== -->
+    <string name="judul_manajemen_tiket">Manajemen Tiket</string>
+    <string name="btn_tambah_tiket">Tambah Tiket</string>
+    <string name="judul_tambah_tiket">Tambah Tiket</string>
+    <string name="judul_ubah_tiket">Ubah Tiket</string>
+    <string name="label_jenis_tiket">Jenis Tiket</string>
+    <string name="error_tiket_kosong">Jenis tiket, harga, dan kuota harian wajib diisi</string>
+    <string name="error_harga_kuota">Harga dan kuota harian harus berupa angka lebih dari 0</string>
+    <string name="judul_konfirmasi_hapus_tiket">Hapus Jenis Tiket</string>
+    <string name="pesan_konfirmasi_hapus_tiket">Apakah Anda yakin ingin menghapus jenis tiket ini?</string>
+
+    <!-- ===== Pantau Transaksi (REQ-BOOK-07) ===== -->
+    <string name="judul_pantau_transaksi">Pantau Transaksi</string>
+    <string name="label_filter_tanggal">Filter Tanggal Kunjungan</string>
+    <string name="label_filter_status">Filter Status Pesanan</string>
+    <string name="status_aktif">Aktif</string>
+    <string name="status_reschedule">Reschedule</string>
+    <string name="status_dibatalkan">Dibatalkan</string>
+    <string name="btn_reset_filter">Reset Filter</string>
+    <string name="transaksi_kosong">Belum ada transaksi</string>
+    <string name="format_pemesan">Pemesan: %1$s</string>
 </resources>
