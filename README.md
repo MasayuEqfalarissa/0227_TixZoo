@@ -46,7 +46,7 @@ Di Week 12 saya yaitu revisi dan finalisasi dokumen SRS **TixZoo**
 - Memperbarui **RAT** menjadi 7 tabel (penambahan tabel **Satwa** dan **Booking_Detail**) dan menambahkan **Kamus Data** (Subbab 6.3).
 
 ## Minggu 5
-### Ringkasan Week 13 (11-12-2026)
+### Ringkasan Week 13 (11-12-2026 - 16-11-2026)
 Di Week 13 saya mulai mengerjakan **backend (REST API)** TixZoo menggunakan **Node.js**, **Express**, **Sequelize**, dan **MySQL**. Semua endpoint sudah saya uji pakai **Postman**. 
 
 - Setup awal project: membuat repository API dan `.gitignore` (f2f4ce7), lalu setup struktur folder `src`, koneksi database, dan server Express (69937d2).
@@ -58,4 +58,13 @@ Di Week 13 saya mulai mengerjakan **backend (REST API)** TixZoo menggunakan **No
 - Fitur **Pemesanan Tiket**: pesan tiket dan simulasi pembayaran dengan e-ticket QR Code (35a178a), riwayat dan detail pesanan (4fca38c), reschedule dan batalkan pesanan (c0cabbc), serta pantau transaksi oleh admin dengan filter tanggal dan status (68b843c).
 - Fitur **Ulasan & Rating**: kirim dan baca ulasan, admin hanya bisa membaca (258ac2f).
 - Membuat **README API** dan `.env.example` (7dcfddd).
+- Membuat project Android **TixZoo**, menambahkan library, dan izin internet.
+- Membuat struktur folder MVVM (af95d95) dan file halaman Kontak, Panduan, dan Ulasan admin (87cd70e).
+- Membuat rancangan desain UI semua halaman.
+- Menambahkan resource string (963a62f), dimens (a2063d1), warna dan tema (bbe9bdc), serta gambar zona (a7f4fa5).
+- Membuat model data ApiResponse (c0ee834), autentikasi (1879d28), zona dan satwa (1c8a947), tiket (0b7c999), pemesanan (bae3dfb), dan ulasan (0b5dffc).
+- Membuat penyimpanan sesi login dengan **DataStore** (f626679).
+- Membuat **ApiService** (e466907), **AuthInterceptor** (5a8d3ed), **RetrofitClient** (580e4c8), dan base URL di BuildConfig (9e2767a).
+- Membuat penyimpanan file QR Code e-ticket (af9c9fd).
+- Membuat fungsi pembaca pesan error backend (e46702d), **AuthRepository** (9413ec9), dan **ZoneRepository** (8562774).
 
