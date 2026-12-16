@@ -50,7 +50,7 @@
     <string name="cd_rating">Rating %1$d dari 5</string>
     <string name="cd_qr_code">QR Code e-ticket</string>
 
-    <!-- ===== Selamat Datang & Panduan Penggunaan (SRS 2.6) ===== -->
+    <!-- ===== Selamat Datang & Panduan Penggunaan ===== -->
     <string name="btn_mulai_sekarang">Mulai Sekarang</string>
     <string name="btn_lanjut">Lanjut</string>
     <string name="btn_lewati">Lewati</string>
@@ -59,10 +59,10 @@
     <string name="judul_panduan_2">Pesan Tiket &amp; Simpan E-Ticket</string>
     <string name="panduan_1">Lihat informasi zona, satwa, jam operasional, dan jadwal atraksi di menu Zona &amp; Satwa.</string>
     <string name="panduan_2">Cek harga dan sisa kuota tiket per tanggal di menu Jenis Tiket.</string>
-    <string name="panduan_3">Pesan tiket di menu Pesan Tiket, lalu lakukan simulasi pembayaran untuk mendapatkan e-ticket QR Code.</string>
+    <string name="panduan_3">Pesan tiket di menu Pesan Tiket, lalu lakukan pembayaran untuk mendapatkan e-ticket QR Code.</string>
     <string name="panduan_4">Lihat e-ticket, reschedule, atau batalkan pesanan di menu Riwayat Pesanan.</string>
 
-    <!-- ===== Login & Registrasi (REQ-AUTH-01–07) ===== -->
+    <!-- ===== Login & Registrasi  ===== -->
     <string name="judul_login">Login</string>
     <string name="subjudul_login">Masuk ke akun TixZoo Anda</string>
     <string name="label_email">Email</string>
@@ -87,7 +87,7 @@
     <string name="error_format_email">Format email tidak valid</string>
     <string name="error_format_telepon">Nomor telepon hanya boleh berisi angka (maksimal 15 digit)</string>
 
-    <!-- ===== Ubah Profil & Logout (REQ-AUTH-08, 09) ===== -->
+    <!-- ===== Ubah Profil & Logout  ===== -->
     <string name="judul_profil">Ubah Profil</string>
     <string name="label_password_baru">Password Baru</string>
     <string name="hint_password_baru">Kosongkan jika tidak diubah</string>
@@ -110,7 +110,7 @@
     <string name="menu_riwayat">Riwayat Pesanan</string>
     <string name="menu_kontak">Informasi Kontak</string>
 
-    <!-- ===== Zona & Satwa (REQ-ZONE) ===== -->
+    <!-- ===== Zona & Satwa ===== -->
     <string name="judul_zona">Zona &amp; Satwa</string>
     <string name="hint_cari_zona">Cari nama zona</string>
     <string name="zona_tidak_ditemukan">Zona tidak ditemukan</string>
@@ -122,7 +122,7 @@
     <string name="satwa_kosong">Belum ada data satwa</string>
     <string name="jadwal_atraksi_kosong">Belum ada jadwal atraksi</string>
 
-    <!-- ===== Ulasan & Rating (REQ-FDBK) ===== -->
+    <!-- ===== Ulasan & Rating  ===== -->
     <string name="judul_ulasan">Ulasan Pengunjung</string>
     <string name="ulasan_kosong">Belum ada ulasan</string>
     <string name="judul_beri_ulasan">Beri Rating &amp; Ulasan</string>
@@ -142,7 +142,7 @@
     <string name="error_tanggal_kosong">Tanggal kunjungan wajib diisi</string>
     <string name="error_tanggal_rentang">Tanggal kunjungan hanya bisa dipilih dari hari ini sampai H+10</string>
 
-    <!-- ===== Jenis Tiket (REQ-TIX) ===== -->
+    <!-- ===== Jenis Tiket  ===== -->
     <string name="judul_jenis_tiket">Jenis Tiket</string>
     <string name="tiket_anak">Tiket Anak</string>
     <string name="tiket_dewasa">Tiket Dewasa</string>
@@ -157,7 +157,7 @@
     <string name="tiket_kosong">Belum ada jenis tiket</string>
     <string name="prefix_rupiah">Rp</string>
 
-    <!-- ===== Pesan Tiket & Simulasi Pembayaran (REQ-BOOK-01, 02, 03, 06) ===== -->
+    <!-- ===== Pesan Tiket & Pembayaran  ===== -->
     <string name="judul_pesan_tiket">Pesan Tiket</string>
     <string name="bantuan_pemesanan">Pilih tanggal kunjungan, isi jumlah Tiket Anak dan/atau Tiket Dewasa, lalu tekan Pesan Sekarang.</string>
     <string name="label_total_harga">Total Harga</string>
@@ -165,13 +165,13 @@
     <string name="format_harga_sisa">%1$s · Sisa Kuota %2$d</string>
     <string name="format_rincian_tiket">%1$d × %2$s</string>
     <string name="error_minimal_tiket">Minimal pesan 1 tiket</string>
-    <string name="judul_pembayaran">Simulasi Pembayaran</string>
-    <string name="bantuan_pembayaran">Ini adalah simulasi pembayaran. Tekan Bayar Sekarang untuk menyelesaikan pembayaran dan menerima e-ticket QR Code.</string>
+    <string name="judul_pembayaran">Pembayaran</string>
+    <string name="bantuan_pembayaran"> Tekan Bayar Sekarang untuk menyelesaikan pembayaran dan menerima e-ticket QR Code.</string>
     <string name="btn_bayar_sekarang">Bayar Sekarang</string>
     <string name="label_status_pembayaran">Status Pembayaran</string>
     <string name="label_status_pesanan">Status Pesanan</string>
 
-    <!-- ===== Riwayat, E-Ticket, Reschedule, Batalkan (REQ-BOOK-04, 05) ===== -->
+    <!-- ===== Riwayat, E-Ticket, Reschedule, Batalkan  ===== -->
     <string name="judul_riwayat">Riwayat Pesanan</string>
     <string name="riwayat_kosong">Belum ada riwayat pesanan</string>
     <string name="judul_detail_pesanan">Detail Pesanan</string>
@@ -191,7 +191,7 @@
     <string name="judul_konfirmasi_batal">Batalkan Pesanan</string>
     <string name="pesan_konfirmasi_batal">Apakah Anda yakin ingin membatalkan pesanan ini?</string>
 
-    <!-- ===== Informasi Kontak (SRS 2.6) ===== -->
+    <!-- ===== Informasi Kontak ===== -->
     <string name="judul_kontak">Informasi Kontak</string>
     <string name="deskripsi_kontak">Hubungi layanan pelanggan kebun binatang jika mengalami kendala saat menggunakan aplikasi.</string>
     <string name="label_kontak_telepon">Telepon</string>
@@ -214,7 +214,7 @@
     <string name="desk_pantau_transaksi">Status dan filter transaksi pesanan</string>
     <string name="desk_ulasan">Baca rating &amp; ulasan pengunjung</string>
 
-    <!-- ===== Manajemen Zona (REQ-ZONE-03, 04) ===== -->
+    <!-- ===== Manajemen Zona ===== -->
     <string name="judul_manajemen_zona">Manajemen Zona</string>
     <string name="btn_tambah_zona">Tambah Zona</string>
     <string name="judul_tambah_zona">Tambah Zona</string>
@@ -231,7 +231,7 @@
     <string name="judul_konfirmasi_hapus_zona">Hapus Zona</string>
     <string name="pesan_konfirmasi_hapus_zona">Apakah Anda yakin ingin menghapus zona ini?</string>
 
-    <!-- ===== Manajemen Tiket (REQ-TIX-02, 03, 04, 06, 07) ===== -->
+    <!-- ===== Manajemen Tiket  ===== -->
     <string name="judul_manajemen_tiket">Manajemen Tiket</string>
     <string name="btn_tambah_tiket">Tambah Tiket</string>
     <string name="judul_tambah_tiket">Tambah Tiket</string>
@@ -242,7 +242,7 @@
     <string name="judul_konfirmasi_hapus_tiket">Hapus Jenis Tiket</string>
     <string name="pesan_konfirmasi_hapus_tiket">Apakah Anda yakin ingin menghapus jenis tiket ini?</string>
 
-    <!-- ===== Pantau Transaksi (REQ-BOOK-07) ===== -->
+    <!-- ===== Pantau Transaksi  ===== -->
     <string name="judul_pantau_transaksi">Pantau Transaksi</string>
     <string name="label_filter_tanggal">Filter Tanggal Kunjungan</string>
     <string name="label_filter_status">Filter Status Pesanan</string>
