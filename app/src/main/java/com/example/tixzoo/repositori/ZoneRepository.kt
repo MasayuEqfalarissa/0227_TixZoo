@@ -14,7 +14,7 @@ class ZoneRepository(
     suspend fun getZones(kataKunci: String? = null): ApiResponse<List<Zone>> =
         apiService.getZones(kataKunci?.trim()?.ifEmpty { null }).keApiResponse()
 
-    //  Detail zona beserta daftar satwa
+    // Detail zona beserta daftar satwa
     suspend fun getZoneDetail(zoneId: Int): ApiResponse<Zone> =
         apiService.getZoneDetail(zoneId).keApiResponse()
 
