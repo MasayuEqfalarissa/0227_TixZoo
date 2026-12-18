@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo TixZoo: tiket (Tix) + jejak kaki satwa & daun (Zoo) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="80dp"
+    android:viewportWidth="120"
+    android:viewportHeight="80">
+
+    <!-- Sobekan tiket kiri (coklat) -->
+    <path
+        android:fillColor="@color/coklat"
+        android:pathData="M20,8 H42 V72 H20 A10,10 0 0 1 10,62 V49 A9,9 0 0 0 10,31 V18 A10,10 0 0 1 20,8 Z" />
+
+    <!-- Badan tiket kanan (hijau tua) -->
+    <path
+        android:fillColor="@color/hijau_tua"
+        android:pathData="M42,8 H100 A10,10 0 0 1 110,18 V31 A9,9 0 0 0 110,49 V62 A10,10 0 0 1 100,72 H42 Z" />
+
+    <!-- Garis sobekan tiket (titik-titik) -->
+    <path
+        android:fillColor="@color/krem"
+        android:pathData="M40.2,16 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M40.2,24 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M40.2,32 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M40.2,40 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M40.2,48 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M40.2,56 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0 M40.2,64 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0" />
+
+    <!-- Daun (miring) -->
+    <group
+        android:translateX="29"
+        android:translateY="40"
+        android:rotation="35">
+        <path
+            android:fillColor="@color/krem"
+            android:pathData="M0,-14 C8,-8 8,6 0,11 C-8,6 -8,-8 0,-14 Z" />
+        <path
+            android:strokeColor="@color/krem"
+            android:strokeWidth="2"
+            android:strokeLineCap="round"
+            android:pathData="M0,10 V16" />
+        <path
+            android:strokeColor="@color/coklat"
+            android:strokeWidth="1.4"
+            android:strokeLineCap="round"
+            android:pathData="M0,8 V-10 M0,-2 L-3.5,-6 M0,3 L3.5,-1" />
+    </group>
+
+    <!-- Jejak kaki satwa -->
+    <path
+        android:fillColor="@color/krem"
+        android:pathData="M63,47 a13,11 0 1,0 26,0 a13,11 0 1,0 -26,0 M57,33 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M65,25 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M77,25 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M85,33 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+</vector>
