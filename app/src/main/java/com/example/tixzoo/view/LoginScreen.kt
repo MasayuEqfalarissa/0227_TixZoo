@@ -36,7 +36,6 @@ fun LoginScreen(
     val form = viewModel.formLogin
     val uiState = viewModel.loginUiState
 
-    // Login berhasil: pindah halaman sesuai role, form dikosongkan
     LaunchedEffect(uiState) {
         if (uiState is UiState.Success) {
             val role = uiState.data.user.role
@@ -46,71 +45,85 @@ fun LoginScreen(
     }
 
     Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxSize()
             .background(Krem)
-            .verticalScroll(rememberScrollState())
+            .imePadding()
             .padding(dimensionResource(R.dimen.padding_layar))
     ) {
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
-        LogoTixZoo()
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
+        BoxWithConstraints(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+        ) {
+            Column(
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(min = maxHeight)
+            ) {
+                LogoTixZoo(besar = true)
+                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
 
-        // Judul
-        Text(
-            text = stringResource(R.string.judul_login),
-            style = MaterialTheme.typography.headlineSmall,
-            color = HijauTua,
-            modifier = Modifier.fillMaxWidth()
-        )
-        Text(
-            text = stringResource(R.string.subjudul_login),
-            style = MaterialTheme.typography.bodyMedium,
-            color = TeksAbu,
-            modifier = Modifier.fillMaxWidth()
-        )
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
+                // Judul
+                Text(
+                    text = stringResource(R.string.judul_login),
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = HijauTua,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Text(
+                    text = stringResource(R.string.subjudul_login),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TeksAbu,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
 
-        // Email
-        InputTeks(
-            nilai = form.email,
-            onUbah = { viewModel.ubahFormLogin(form.copy(email = it)) },
-            label = stringResource(R.string.label_email),
-            hint = stringResource(R.string.hint_email),
-            jenisKeyboard = KeyboardType.Email,
-            ikonDepan = Icons.Filled.Email
-        )
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
+                // Email
+                InputTeks(
+                    nilai = form.email,
+                    onUbah = { viewModel.ubahFormLogin(form.copy(email = it)) },
+                    label = stringResource(R.string.label_email),
+                    hint = stringResource(R.string.hint_email),
+                    jenisKeyboard = KeyboardType.Email,
+                    ikonDepan = Icons.Filled.Email
+                )
+                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
 
-        // Password
-        InputTeks(
-            nilai = form.password,
-            onUbah = { viewModel.ubahFormLogin(form.copy(password = it)) },
-            label = stringResource(R.string.label_password),
-            hint = stringResource(R.string.hint_password_login),
-            adalahPassword = true,
-            ikonDepan = Icons.Filled.Lock,
-            aksiIme = ImeAction.Done,
-            onAksiIme = { viewModel.login() }
-        )
+                // Password
+                InputTeks(
+                    nilai = form.password,
+                    onUbah = { viewModel.ubahFormLogin(form.copy(password = it)) },
+                    label = stringResource(R.string.label_password),
+                    hint = stringResource(R.string.hint_password_login),
+                    adalahPassword = true,
+                    ikonDepan = Icons.Filled.Lock,
+                    aksiIme = ImeAction.Done,
+                    onAksiIme = { viewModel.login() }
+                )
 
-        // Pesan error validasi / dari backend
-        if (uiState is UiState.Error) {
-            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
-            PesanError(pesan = uiState.pesan.teks())
+                // Pesan error validasi
+                if (uiState is UiState.Error) {
+                    Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
+                    PesanError(pesan = uiState.pesan.teks())
+                }
+            }
         }
 
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
         TombolUtama(
             teks = stringResource(R.string.btn_login),
             onClick = { viewModel.login() },
             sedangMemuat = uiState is UiState.Loading
         )
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
-
-        // Link ke halaman registrasi
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+        ) {
             Text(
                 text = stringResource(R.string.belum_punya_akun),
                 style = MaterialTheme.typography.bodyMedium,
