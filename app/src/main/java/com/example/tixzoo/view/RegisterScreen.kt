@@ -1,6 +1,7 @@
 package com.example.tixzoo.view
 
 import android.widget.Toast
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -10,7 +11,6 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -52,19 +52,23 @@ fun RegisterScreen(
         }
     }
 
-    Scaffold(
-        topBar = { AppBarTixZoo(judul = "", onKembali = onKeLogin) },
-        containerColor = Krem
-    ) { innerPadding ->
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Krem)
+            .imePadding()
+    ) {
+        AppBarTixZoo(judul = "", onKembali = onKeLogin)
+
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
-                .padding(innerPadding)
-                .fillMaxSize()
+                .weight(1f)
+                .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = dimensionResource(R.dimen.padding_layar))
         ) {
-            LogoTixZoo(tampilkanTagline = false)
+            LogoTixZoo(besar = true, tampilkanTagline = false)
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_section)))
 
             // Judul
@@ -121,22 +125,29 @@ fun RegisterScreen(
                 onAksiIme = { viewModel.register() }
             )
 
-            // Pesan error validasi
             if (uiState is UiState.Error) {
                 Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
                 PesanError(pesan = uiState.pesan.teks())
             }
-
-            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
+        }
+        Column(
+            modifier = Modifier.padding(
+                start = dimensionResource(R.dimen.padding_layar),
+                end = dimensionResource(R.dimen.padding_layar),
+                bottom = dimensionResource(R.dimen.padding_layar)
+            )
+        ) {
             TombolUtama(
                 teks = stringResource(R.string.btn_daftar),
                 onClick = { viewModel.register() },
                 sedangMemuat = uiState is UiState.Loading
             )
-            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
-
-            // Link ke halaman login
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 Text(
                     text = stringResource(R.string.sudah_punya_akun),
                     style = MaterialTheme.typography.bodyMedium,
@@ -150,7 +161,6 @@ fun RegisterScreen(
                     )
                 }
             }
-            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
         }
     }
 }
