@@ -188,6 +188,14 @@ class PesananViewModel(
         }
     }
 
+    // Memuat ulang detail tanpa menghapus pesan (dipakai setelah pembayaran gagal)
+    fun muatUlangDetail(bookingId: Int) {
+        viewModelScope.launch {
+            val hasil = jalankanApi { bookingRepository.getBookingDetail(bookingId) }
+            if (hasil is UiState.Success) detailUiState = hasil
+        }
+    }
+
     fun muatQr(booking: Booking, ukuranPx: Int) {
         val kodeQr = booking.qr_code
         if (booking.status_pembayaran != STATUS_LUNAS ||
