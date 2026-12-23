@@ -81,6 +81,19 @@ fun KelolaTiketScreen(
 
     Scaffold(
         topBar = { AppBarTixZoo(judul = stringResource(R.string.judul_manajemen_tiket)) },
+        bottomBar = {
+            // Tombol tambah tiket di bawah (hanya jika masih ada jenis tiket yang belum terdaftar)
+            if (viewModel.tiketUiState is UiState.Success && viewModel.jenisTersedia.isNotEmpty()) {
+                TombolUtama(
+                    teks = stringResource(R.string.btn_tambah_tiket),
+                    onClick = onTambahTiket,
+                    modifier = Modifier.padding(
+                        horizontal = dimensionResource(R.dimen.padding_layar),
+                        vertical = dimensionResource(R.dimen.padding_sedang)
+                    )
+                )
+            }
+        },
         containerColor = Krem,
         contentWindowInsets = WindowInsets(0, 0, 0, 0)
     ) { innerPadding ->
@@ -101,15 +114,6 @@ fun KelolaTiketScreen(
                 PesanError(pesan = pesan.teks())
             }
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
-
-            // Tombol tambah
-            if (viewModel.tiketUiState is UiState.Success && viewModel.jenisTersedia.isNotEmpty()) {
-                TombolUtama(
-                    teks = stringResource(R.string.btn_tambah_tiket),
-                    onClick = onTambahTiket
-                )
-                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
-            }
 
             // Daftar tiket sesuai status
             when (val uiState = viewModel.tiketUiState) {
