@@ -41,6 +41,10 @@ class KelolaTiketViewModel(
     var tiketDiubahId: Int? by mutableStateOf(null)
         private set
 
+    // Status memuat data tiket yang akan diubah
+    var muatFormUiState: UiState<Ticket> by mutableStateOf(UiState.Idle)
+        private set
+
     // Status simpan & hapus
     var simpanUiState: UiState<Ticket> by mutableStateOf(UiState.Idle)
         private set
@@ -98,6 +102,26 @@ class KelolaTiketViewModel(
             kuotaHarian = tiket.kuota_harian.toString()
         )
         simpanUiState = UiState.Idle
+    }
+
+    // Menyiapkan form ubah dari id tiket (data tiket diambil dari daftar tiket)
+    fun mulaiUbahDariId(ticketId: Int) {
+        muatFormUiState = UiState.Loading
+        viewModelScope.launch {
+            when (val hasil = jalankanApi { ticketRepository.getTickets() }) {
+                is UiState.Success -> {
+                    val tiket = hasil.data.tiket.find { it.ticket_id == ticketId }
+                    if (tiket != null) {
+                        mulaiUbah(tiket)
+                        muatFormUiState = UiState.Success(tiket)
+                    } else {
+                        muatFormUiState = UiState.Error(PesanUi.Resource(R.string.error_umum))
+                    }
+                }
+                is UiState.Error -> muatFormUiState = hasil
+                else -> Unit
+            }
+        }
     }
 
     // Mengubah isi form
