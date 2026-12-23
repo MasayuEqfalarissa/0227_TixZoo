@@ -36,6 +36,10 @@
     <dimen name="ukuran_avatar_besar">78dp</dimen>
     <dimen name="ukuran_ikon_sukses">58dp</dimen>
     <dimen name="ukuran_bintang">48dp</dimen>
+    <dimen name="lebar_logo">120dp</dimen>
+    <dimen name="tinggi_logo">80dp</dimen>
+    <dimen name="lebar_logo_kecil">48dp</dimen>
+    <dimen name="tinggi_logo_kecil">32dp</dimen>
 
     <!-- Gambar -->
     <dimen name="tinggi_banner">196dp</dimen>

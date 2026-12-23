@@ -8,6 +8,13 @@ import androidx.compose.ui.unit.sp
 
 // Ukuran & ketebalan huruf TixZoo
 val Typography = Typography(
+    // Tulisan logo besar (halaman login)
+    headlineMedium = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.ExtraBold,
+        fontSize = 32.sp,
+        lineHeight = 38.sp
+    ),
     // Judul besar (contoh: "Jelajahi Dunia Satwa!")
     headlineSmall = TextStyle(
         fontFamily = FontFamily.Default,

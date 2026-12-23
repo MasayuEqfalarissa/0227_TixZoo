@@ -19,6 +19,8 @@
     <string name="error_koneksi">Gagal terhubung ke server. Periksa koneksi internet Anda.</string>
     <string name="error_umum">Terjadi kesalahan, silakan coba lagi</string>
     <string name="sesi_berakhir">Sesi Anda telah berakhir, silakan login kembali</string>
+    <string name="logo_tix">Tix</string>
+    <string name="logo_zoo">Zoo</string>
 
     <!-- ===== Navigasi bawah ===== -->
     <string name="nav_beranda">Beranda</string>
