@@ -48,6 +48,9 @@ import com.example.tixzoo.utils.DateUtils
 import com.example.tixzoo.utils.TanggalKunjunganSelectable
 import com.example.tixzoo.viewmodel.PesananViewModel
 import com.example.tixzoo.viewmodel.ZonaViewModel
+import com.example.tixzoo.viewmodel.KelolaTiketViewModel
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
 
 private const val STATUS_TERSEDIA = "Tersedia"
 private const val STATUS_KUOTA_HABIS = "Kuota Habis"
@@ -56,30 +59,46 @@ private const val STATUS_KUOTA_HABIS = "Kuota Habis"
 @Composable
 fun LogoTixZoo(
     modifier: Modifier = Modifier,
+    besar: Boolean = false,
     tampilkanTagline: Boolean = true
 ) {
     val teksTix = stringResource(R.string.logo_tix)
     val teksZoo = stringResource(R.string.logo_zoo)
+    val tulisanLogo = buildAnnotatedString {
+        withStyle(SpanStyle(color = HijauTua)) { append(teksTix) }
+        withStyle(SpanStyle(color = Coklat)) { append(teksZoo) }
+    }
+
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                imageVector = Icons.Filled.Eco,
+        if (besar) {
+            Image(
+                painter = painterResource(R.drawable.logo_tixzoo),
                 contentDescription = stringResource(R.string.cd_logo),
-                tint = HijauDaun,
-                modifier = Modifier.size(dimensionResource(R.dimen.ukuran_avatar))
+                modifier = Modifier.size(
+                    width = dimensionResource(R.dimen.lebar_logo),
+                    height = dimensionResource(R.dimen.tinggi_logo)
+                )
             )
-            Text(
-                text = buildAnnotatedString {
-                    withStyle(SpanStyle(color = HijauTua)) { append(teksTix) }
-                    withStyle(SpanStyle(color = Coklat)) { append(teksZoo) }
-                },
-                style = MaterialTheme.typography.headlineSmall
-            )
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_kecil)))
+            Text(text = tulisanLogo, style = MaterialTheme.typography.headlineMedium)
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Image(
+                    painter = painterResource(R.drawable.logo_tixzoo),
+                    contentDescription = stringResource(R.string.cd_logo),
+                    modifier = Modifier.size(
+                        width = dimensionResource(R.dimen.lebar_logo_kecil),
+                        height = dimensionResource(R.dimen.tinggi_logo_kecil)
+                    )
+                )
+                Spacer(modifier = Modifier.width(dimensionResource(R.dimen.padding_kecil)))
+                Text(text = tulisanLogo, style = MaterialTheme.typography.headlineSmall)
+            }
         }
         if (tampilkanTagline) {
             Text(
                 text = stringResource(R.string.tagline),
-                style = MaterialTheme.typography.bodySmall,
+                style = if (besar) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodySmall,
                 color = TeksAbu
             )
         }
@@ -110,6 +129,7 @@ fun AppBarTixZoo(
             }
         },
         actions = aksi,
+        windowInsets = WindowInsets(0, 0, 0, 0),
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.background
         )
@@ -590,4 +610,12 @@ fun BarNavigasiBawah(
             )
         }
     }
+}
+
+// Nama jenis tiket untuk ditampilkan ("Anak" -> "Tiket Anak", "Dewasa" -> "Tiket Dewasa")
+@Composable
+fun namaJenisTiket(jenis: String): String = when (jenis) {
+    KelolaTiketViewModel.JENIS_ANAK -> stringResource(R.string.tiket_anak)
+    KelolaTiketViewModel.JENIS_DEWASA -> stringResource(R.string.tiket_dewasa)
+    else -> jenis
 }
