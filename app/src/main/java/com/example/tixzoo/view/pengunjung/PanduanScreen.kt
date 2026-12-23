@@ -35,6 +35,8 @@ import com.example.tixzoo.view.KartuTixZoo
 import com.example.tixzoo.view.TombolUtama
 import com.example.tixzoo.viewmodel.AuthViewModel
 import com.example.tixzoo.viewmodel.PenyediaViewModel
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 
 
 private const val LANGKAH_SELAMAT_DATANG = 0
@@ -76,52 +78,37 @@ fun PanduanScreen(
 
 @Composable
 private fun HalamanSelamatDatang(onMulai: () -> Unit) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Krem)
-            .verticalScroll(rememberScrollState())
-            .padding(dimensionResource(R.dimen.padding_layar))
     ) {
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
+
         Image(
             painter = painterResource(R.drawable.selamat_datang),
             contentDescription = stringResource(R.string.cd_gambar_selamat_datang),
-            contentScale = ContentScale.Fit,
+            contentScale = ContentScale.Crop,
+            alignment = Alignment.TopCenter,
+            modifier = Modifier.fillMaxSize()
+        )
+
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
+                .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .height(dimensionResource(R.dimen.tinggi_gambar_panduan))
-        )
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
-        Text(
-            text = stringResource(R.string.judul_hero),
-            style = MaterialTheme.typography.headlineSmall,
-            color = HijauTua,
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_kecil)))
-        Text(
-            text = stringResource(R.string.subjudul_hero),
-            style = MaterialTheme.typography.bodyLarge,
-            color = TeksAbu,
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_kecil)))
-        Text(
-            text = stringResource(R.string.tagline),
-            style = MaterialTheme.typography.titleSmall,
-            color = Coklat,
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
-        TombolUtama(
-            teks = stringResource(R.string.btn_mulai_sekarang),
-            onClick = onMulai
-        )
+                .background(Brush.verticalGradient(listOf(Color.Transparent, Krem)))
+                .padding(dimensionResource(R.dimen.padding_layar))
+        ) {
+
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
+            TombolUtama(
+                teks = stringResource(R.string.btn_mulai_sekarang),
+                onClick = onMulai
+            )
+        }
     }
 }
-
 
 @Composable
 private fun HalamanPanduan(
@@ -148,10 +135,8 @@ private fun HalamanPanduan(
         modifier = Modifier
             .fillMaxSize()
             .background(Krem)
-            .verticalScroll(rememberScrollState())
             .padding(dimensionResource(R.dimen.padding_layar))
     ) {
-        // Judul halaman
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth()
@@ -166,41 +151,47 @@ private fun HalamanPanduan(
                 Text(text = stringResource(R.string.btn_lewati), color = Coklat)
             }
         }
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
 
-        // Ikon langkah
-        Box(
-            contentAlignment = Alignment.Center,
+
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
-                .size(dimensionResource(R.dimen.ukuran_avatar_besar))
-                .background(HijauPucat, CircleShape)
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
         ) {
-            Icon(
-                imageVector = ikon,
-                contentDescription = null,
-                tint = HijauTua,
-                modifier = Modifier.size(dimensionResource(R.dimen.ukuran_ikon_tile))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(dimensionResource(R.dimen.ukuran_avatar_besar))
+                    .background(HijauPucat, CircleShape)
+            ) {
+                Icon(
+                    imageVector = ikon,
+                    contentDescription = null,
+                    tint = HijauTua,
+                    modifier = Modifier.size(dimensionResource(R.dimen.ukuran_ikon_tile))
+                )
+            }
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_section)))
+            Text(
+                text = judul,
+                style = MaterialTheme.typography.headlineSmall,
+                color = HijauTua,
+                textAlign = TextAlign.Center
             )
-        }
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_section)))
-        Text(
-            text = judul,
-            style = MaterialTheme.typography.headlineSmall,
-            color = HijauTua,
-            textAlign = TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
-
-        // Poin-poin panduan
-        poin.forEachIndexed { indeks, isi ->
-            PoinPanduan(nomor = nomorAwal + indeks, isi = isi)
-            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
+            poin.forEachIndexed { indeks, isi ->
+                PoinPanduan(nomor = nomorAwal + indeks, isi = isi)
+                Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
+            }
         }
 
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
+
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
         PenandaLangkah(langkahAktif = langkah)
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
-
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_section)))
         TombolUtama(
             teks = stringResource(
                 if (langkah == LANGKAH_PANDUAN_2) R.string.btn_mulai_sekarang else R.string.btn_lanjut
