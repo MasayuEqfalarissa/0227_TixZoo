@@ -7,7 +7,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Icon
@@ -56,8 +55,6 @@ fun KelolaZonaScreen(
 ) {
     val context = LocalContext.current
     val hapusUiState = viewModel.hapusUiState
-
-    // Zona yang akan dihapus
     var zonaDihapus by remember { mutableStateOf<Zone?>(null) }
 
     LaunchedEffect(Unit) {
@@ -79,6 +76,17 @@ fun KelolaZonaScreen(
 
     Scaffold(
         topBar = { AppBarTixZoo(judul = stringResource(R.string.judul_manajemen_zona)) },
+        bottomBar = {
+            // Tombol tambah zona
+            TombolUtama(
+                teks = stringResource(R.string.btn_tambah_zona),
+                onClick = onTambahZona,
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(R.dimen.padding_layar),
+                    vertical = dimensionResource(R.dimen.padding_sedang)
+                )
+            )
+        },
         containerColor = Krem,
         contentWindowInsets = WindowInsets(0, 0, 0, 0)
     ) { innerPadding ->
@@ -87,14 +95,6 @@ fun KelolaZonaScreen(
                 .padding(innerPadding)
                 .fillMaxSize()
         ) {
-            // Tombol tambah zona
-            TombolUtama(
-                teks = stringResource(R.string.btn_tambah_zona),
-                onClick = onTambahZona,
-                modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_layar))
-            )
-            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
-
             // Daftar zona sesuai status
             when (val uiState = viewModel.daftarZonaUiState) {
                 is UiState.Success -> {
