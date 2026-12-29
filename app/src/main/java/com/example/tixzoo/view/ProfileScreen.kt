@@ -76,6 +76,30 @@ fun ProfileScreen(
 
     Scaffold(
         topBar = { AppBarTixZoo(judul = stringResource(R.string.judul_profil), onKembali = onKembali) },
+        bottomBar = {
+            // Tombol simpan (atas) dan logout (bawah), diam di bagian bawah layar
+            Column(
+                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.jarak_item)),
+                modifier = Modifier
+                    .imePadding()
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.padding_layar),
+                        vertical = dimensionResource(R.dimen.padding_sedang)
+                    )
+            ) {
+                TombolUtama(
+                    teks = stringResource(R.string.btn_simpan),
+                    onClick = { viewModel.simpanProfil() },
+                    sedangMemuat = uiState is UiState.Loading
+                )
+                TombolKedua(
+                    teks = stringResource(R.string.btn_logout),
+                    onClick = { tampilDialogLogout = true },
+                    sedangMemuat = logoutUiState is UiState.Loading,
+                    warna = MerahError
+                )
+            }
+        },
         containerColor = Krem,
         contentWindowInsets = WindowInsets(0, 0, 0, 0)
     ) { innerPadding ->
@@ -115,7 +139,6 @@ fun ProfileScreen(
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_section)))
-
             Text(
                 text = stringResource(
                     if (adalahAdmin) R.string.info_profil_admin else R.string.info_profil_pengunjung
@@ -168,30 +191,19 @@ fun ProfileScreen(
                 onUbah = { viewModel.ubahForm(form.copy(password = it)) },
                 label = stringResource(R.string.label_password_baru),
                 hint = stringResource(R.string.hint_password_baru),
+                bantuan = stringResource(R.string.bantuan_password),
                 adalahPassword = true,
                 ikonDepan = Icons.Filled.Lock,
                 aksiIme = ImeAction.Done,
                 onAksiIme = { viewModel.simpanProfil() }
             )
+            // Pesan error validasi
             if (uiState is UiState.Error) {
                 Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
                 PesanError(pesan = uiState.pesan.teks())
             }
 
-            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
-            TombolUtama(
-                teks = stringResource(R.string.btn_simpan),
-                onClick = { viewModel.simpanProfil() },
-                sedangMemuat = uiState is UiState.Loading
-            )
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
-            TombolKedua(
-                teks = stringResource(R.string.btn_logout),
-                onClick = { tampilDialogLogout = true },
-                sedangMemuat = logoutUiState is UiState.Loading,
-                warna = MerahError
-            )
-            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
         }
     }
 
