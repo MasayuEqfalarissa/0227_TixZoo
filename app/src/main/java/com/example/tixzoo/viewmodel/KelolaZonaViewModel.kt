@@ -10,6 +10,8 @@ import com.example.tixzoo.modeldata.SatwaRequest
 import com.example.tixzoo.modeldata.Zone
 import com.example.tixzoo.modeldata.ZoneRequest
 import com.example.tixzoo.repositori.ZoneRepository
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 // Isi satu baris satwa di form zona
@@ -36,6 +38,13 @@ class KelolaZonaViewModel(
     var daftarZonaUiState: UiState<List<Zone>> by mutableStateOf(UiState.Loading)
         private set
 
+    // Kata kunci pencarian nama zona
+    var kataKunci by mutableStateOf("")
+        private set
+
+    // Proses pencarian yang sedang berjalan (dibatalkan jika admin mengetik lagi)
+    private var jobCari: Job? = null
+
     // Form zona & id zona yang diubah
     var formZona by mutableStateOf(FormZona())
         private set
@@ -58,9 +67,21 @@ class KelolaZonaViewModel(
 
     // Memuat daftar zona
     fun muatDaftarZona() {
+        jobCari?.cancel()
         daftarZonaUiState = UiState.Loading
-        viewModelScope.launch {
-            daftarZonaUiState = jalankanApi { zoneRepository.getZones() }
+        jobCari = viewModelScope.launch {
+            daftarZonaUiState = jalankanApi { zoneRepository.getZones(kataKunci) }
+        }
+    }
+
+    // Cari zona berdasarkan nama (berjalan setelah admin berhenti mengetik)
+    fun ubahKataKunci(teks: String) {
+        kataKunci = teks
+        jobCari?.cancel()
+        jobCari = viewModelScope.launch {
+            delay(JEDA_CARI)
+            daftarZonaUiState = UiState.Loading
+            daftarZonaUiState = jalankanApi { zoneRepository.getZones(teks) }
         }
     }
 
@@ -138,12 +159,31 @@ class KelolaZonaViewModel(
             simpanUiState = UiState.Error(PesanUi.Resource(R.string.error_zona_kosong))
             return
         }
-        // setiap satwa wajib memiliki nama dan jenis
+        // Validasi 2: nama zona hanya huruf dan spasi
+        if (!AuthViewModel.FORMAT_NAMA.matches(namaZona)) {
+            simpanUiState = UiState.Error(PesanUi.Resource(R.string.error_format_nama_zona))
+            return
+        }
+        // Validasi 3: format jam operasional (contoh 08.00 - 16.00)
+        if (!FORMAT_JAM.matches(jamOperasional)) {
+            simpanUiState = UiState.Error(PesanUi.Resource(R.string.error_format_jam))
+            return
+        }
+        // Validasi 4: setiap satwa wajib memiliki nama dan jenis
         val satwaTidakLengkap = formZona.satwa.any {
             it.namaSatwa.isBlank() || it.jenisSatwa.isBlank()
         }
         if (satwaTidakLengkap) {
             simpanUiState = UiState.Error(PesanUi.Resource(R.string.error_satwa_kosong))
+            return
+        }
+        // Validasi 5: nama dan jenis satwa hanya huruf dan spasi
+        val satwaTidakValid = formZona.satwa.any {
+            !AuthViewModel.FORMAT_NAMA.matches(it.namaSatwa.trim()) ||
+                    !AuthViewModel.FORMAT_NAMA.matches(it.jenisSatwa.trim())
+        }
+        if (satwaTidakValid) {
+            simpanUiState = UiState.Error(PesanUi.Resource(R.string.error_format_nama_zona))
             return
         }
 
@@ -189,5 +229,11 @@ class KelolaZonaViewModel(
     fun hapusPesan() {
         if (simpanUiState !is UiState.Loading) simpanUiState = UiState.Idle
         if (hapusUiState !is UiState.Loading) hapusUiState = UiState.Idle
+    }
+    companion object {
+        // Jeda sebelum pencarian dijalankan (milidetik)
+        private const val JEDA_CARI = 400L
+        // Format jam operasional, contoh 08.00 - 16.00
+        private val FORMAT_JAM = Regex("^[0-9]{2}\\.[0-9]{2} - [0-9]{2}\\.[0-9]{2}$")
     }
 }
