@@ -119,6 +119,7 @@ fun RegisterScreen(
                 onUbah = { viewModel.ubahFormRegister(form.copy(password = it)) },
                 label = stringResource(R.string.label_password),
                 hint = stringResource(R.string.hint_password_register),
+                bantuan = stringResource(R.string.bantuan_password),
                 adalahPassword = true,
                 ikonDepan = Icons.Filled.Lock,
                 aksiIme = ImeAction.Done,
