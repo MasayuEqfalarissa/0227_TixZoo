@@ -34,6 +34,7 @@ import com.example.tixzoo.view.AppBarTixZoo
 import com.example.tixzoo.view.BadgeStatus
 import com.example.tixzoo.view.DialogKonfirmasi
 import com.example.tixzoo.view.DialogPilihTanggal
+import com.example.tixzoo.view.IkonLogout
 import com.example.tixzoo.view.JudulBagian
 import com.example.tixzoo.view.KartuTixZoo
 import com.example.tixzoo.view.PesanError
@@ -80,7 +81,13 @@ fun DetailPesananScreen(
     }
 
     Scaffold(
-        topBar = { AppBarTixZoo(judul = stringResource(R.string.judul_detail_pesanan), onKembali = onKembali) },
+        topBar = {
+            AppBarTixZoo(
+                judul = stringResource(R.string.judul_detail_pesanan),
+                onKembali = onKembali,
+                aksi = { IkonLogout() }
+            )
+        },
         containerColor = Krem,
         contentWindowInsets = WindowInsets(0, 0, 0, 0)
     ) { innerPadding ->
