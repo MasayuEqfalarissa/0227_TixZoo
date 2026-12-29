@@ -45,16 +45,22 @@ import com.example.tixzoo.viewmodel.KelolaZonaViewModel
 import com.example.tixzoo.viewmodel.PenyediaViewModel
 import com.example.tixzoo.viewmodel.UiState
 import com.example.tixzoo.viewmodel.teks
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import com.example.tixzoo.view.InputTeks
 
 // Halaman manajemen zona (admin)
 @Composable
 fun KelolaZonaScreen(
     onTambahZona: () -> Unit,
     onUbahZona: (zoneId: Int) -> Unit,
+    onLihatZona: (zoneId: Int) -> Unit,
     viewModel: KelolaZonaViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     val context = LocalContext.current
     val hapusUiState = viewModel.hapusUiState
+    val pengaturFokus = LocalFocusManager.current
     var zonaDihapus by remember { mutableStateOf<Zone?>(null) }
 
     LaunchedEffect(Unit) {
@@ -95,6 +101,17 @@ fun KelolaZonaScreen(
                 .padding(innerPadding)
                 .fillMaxSize()
         ) {
+            // Kolom pencarian nama zona
+            InputTeks(
+                nilai = viewModel.kataKunci,
+                onUbah = { viewModel.ubahKataKunci(it) },
+                label = stringResource(R.string.hint_cari_zona),
+                ikonDepan = Icons.Filled.Search,
+                aksiIme = ImeAction.Search,
+                onAksiIme = { pengaturFokus.clearFocus() },
+                modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_layar))
+            )
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
             // Daftar zona sesuai status
             when (val uiState = viewModel.daftarZonaUiState) {
                 is UiState.Success -> {
@@ -112,6 +129,7 @@ fun KelolaZonaScreen(
                             items(uiState.data, key = { it.zone_id }) { zona ->
                                 KartuKelolaZona(
                                     zona = zona,
+                                    onLihat = { onLihatZona(zona.zone_id) },
                                     onUbah = { onUbahZona(zona.zone_id) },
                                     onHapus = { zonaDihapus = zona }
                                 )
@@ -145,8 +163,8 @@ fun KelolaZonaScreen(
 
 
 @Composable
-private fun KartuKelolaZona(zona: Zone, onUbah: () -> Unit, onHapus: () -> Unit) {
-    KartuTixZoo {
+private fun KartuKelolaZona(zona: Zone, onLihat: () -> Unit, onUbah: () -> Unit, onHapus: () -> Unit) {
+    KartuTixZoo(onClick = onLihat) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(dimensionResource(R.dimen.padding_sedang))
