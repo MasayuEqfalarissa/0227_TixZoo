@@ -33,7 +33,7 @@ import com.example.tixzoo.view.InputTeks
 import com.example.tixzoo.view.PesanError
 import com.example.tixzoo.view.TampilanError
 import com.example.tixzoo.view.TampilanLoading
-import com.example.tixzoo.view.TombolUtama
+import com.example.tixzoo.view.TombolBawah
 import com.example.tixzoo.view.namaJenisTiket
 import com.example.tixzoo.viewmodel.KelolaTiketViewModel
 import com.example.tixzoo.viewmodel.PenyediaViewModel
@@ -50,6 +50,7 @@ fun FormTiketScreen(
 ) {
     val context = LocalContext.current
     val simpanUiState = viewModel.simpanUiState
+    val muatState = viewModel.muatFormUiState
     val modeUbah = ticketId != null
 
     // Form disiapkan sekali saja
@@ -85,16 +86,27 @@ fun FormTiketScreen(
                 onKembali = onKembali
             )
         },
+        bottomBar = {
+            // Tombol simpan di bawah (tampil saat form siap diisi)
+            if (muatState !is UiState.Loading && muatState !is UiState.Error) {
+                TombolBawah(
+                    teks = stringResource(R.string.btn_simpan),
+                    onClick = { viewModel.simpan() },
+                    sedangMemuat = simpanUiState is UiState.Loading
+                )
+            }
+        },
         containerColor = Krem,
         contentWindowInsets = WindowInsets(0, 0, 0, 0)
     ) { innerPadding ->
-        when (val muatState = viewModel.muatFormUiState) {
+        when (muatState) {
             is UiState.Loading -> TampilanLoading(modifier = Modifier.padding(innerPadding))
             is UiState.Error -> TampilanError(
                 pesan = muatState.pesan.teks(),
                 onCobaLagi = { ticketId?.let { viewModel.mulaiUbahDariId(it) } },
                 modifier = Modifier.padding(innerPadding)
             )
+            // Mode tambah (Idle) atau data tiket sudah dimuat (Success)
             else -> IsiFormTiket(
                 viewModel = viewModel,
                 modeUbah = modeUbah,
@@ -106,7 +118,6 @@ fun FormTiketScreen(
     }
 }
 
-// Isi form
 @Composable
 private fun IsiFormTiket(
     viewModel: KelolaTiketViewModel,
@@ -185,12 +196,5 @@ private fun IsiFormTiket(
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
             PesanError(pesan = simpanUiState.pesan.teks())
         }
-
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
-        TombolUtama(
-            teks = stringResource(R.string.btn_simpan),
-            onClick = { viewModel.simpan() },
-            sedangMemuat = simpanUiState is UiState.Loading
-        )
     }
 }
