@@ -99,8 +99,8 @@ class AuthViewModel(
             }
         }
     }
-
-    //  Registrasi akun pengunjung
+    // Registrasi akun pengunjung
+    // Urutan validasi (sama dengan backend): wajib diisi -> nama -> email -> nomor telepon -> password
     fun register() {
         if (registerUiState is UiState.Loading) return
         val nama = formRegister.nama.trim()
@@ -108,19 +108,29 @@ class AuthViewModel(
         val noTelepon = formRegister.noTelepon.trim()
         val password = formRegister.password
 
-        // semua data wajib diisi
+        // Validasi 1: semua data wajib diisi
         if (nama.isEmpty() || email.isEmpty() || noTelepon.isEmpty() || password.isEmpty()) {
             registerUiState = UiState.Error(PesanUi.Resource(R.string.error_register_kosong))
             return
         }
-        // format email
+        // Validasi 2: nama hanya huruf dan spasi
+        if (!FORMAT_NAMA.matches(nama)) {
+            registerUiState = UiState.Error(PesanUi.Resource(R.string.error_format_nama))
+            return
+        }
+        // Validasi 3: format email
         if (!FORMAT_EMAIL.matches(email)) {
             registerUiState = UiState.Error(PesanUi.Resource(R.string.error_format_email))
             return
         }
-        // nomor telepon hanya angka, maksimal 15 digit
+        // Validasi 4: nomor telepon hanya angka, maksimal 15 digit
         if (!FORMAT_TELEPON.matches(noTelepon)) {
             registerUiState = UiState.Error(PesanUi.Resource(R.string.error_format_telepon))
+            return
+        }
+        // Validasi 5: password minimal 3 karakter
+        if (password.length < MIN_PASSWORD) {
+            registerUiState = UiState.Error(PesanUi.Resource(R.string.error_password_pendek))
             return
         }
 
@@ -164,5 +174,7 @@ class AuthViewModel(
 
         val FORMAT_EMAIL = Regex("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
         val FORMAT_TELEPON = Regex("^[0-9]{1,15}$")
+        val FORMAT_NAMA = Regex("^[A-Za-z ]+$")
+        const val MIN_PASSWORD = 3
     }
 }
