@@ -88,6 +88,9 @@
     <string name="error_register_kosong">Nama, email, nomor telepon, dan password wajib diisi</string>
     <string name="error_format_email">Format email tidak valid</string>
     <string name="error_format_telepon">Nomor telepon hanya boleh berisi angka (maksimal 15 digit)</string>
+    <string name="error_format_nama">Nama hanya boleh berisi huruf dan spasi</string>
+    <string name="error_password_pendek">Password minimal 3 karakter</string>
+    <string name="bantuan_password">Minimal 3 karakter</string>
 
     <!-- ===== Ubah Profil & Logout  ===== -->
     <string name="judul_profil">Ubah Profil</string>
@@ -232,6 +235,9 @@
     <string name="error_satwa_kosong">Setiap satwa wajib memiliki nama satwa dan jenis satwa</string>
     <string name="judul_konfirmasi_hapus_zona">Hapus Zona</string>
     <string name="pesan_konfirmasi_hapus_zona">Apakah Anda yakin ingin menghapus zona ini?</string>
+    <string name="error_format_nama_zona">Nama zona, nama satwa, dan jenis satwa hanya boleh berisi huruf dan spasi</string>
+    <string name="error_format_jam">Format jam operasional harus seperti 08.00 - 16.00</string>
+    <string name="hint_jam_operasional">08.00 - 16.00</string>
 
     <!-- ===== Manajemen Tiket  ===== -->
     <string name="judul_manajemen_tiket">Manajemen Tiket</string>
@@ -243,6 +249,7 @@
     <string name="error_harga_kuota">Harga dan kuota harian harus berupa angka lebih dari 0</string>
     <string name="judul_konfirmasi_hapus_tiket">Hapus Jenis Tiket</string>
     <string name="pesan_konfirmasi_hapus_tiket">Apakah Anda yakin ingin menghapus jenis tiket ini?</string>
+    <string name="label_cek_kuota">Cek Sisa Kuota per Tanggal</string>
 
     <!-- ===== Pantau Transaksi  ===== -->
     <string name="judul_pantau_transaksi">Pantau Transaksi</string>
