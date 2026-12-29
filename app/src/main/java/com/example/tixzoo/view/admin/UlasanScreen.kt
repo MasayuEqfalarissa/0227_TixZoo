@@ -19,6 +19,7 @@ import com.example.tixzoo.modeldata.Feedback
 import com.example.tixzoo.ui.theme.*
 import com.example.tixzoo.view.AppBarTixZoo
 import com.example.tixzoo.view.BintangRating
+import com.example.tixzoo.view.IkonLogout
 import com.example.tixzoo.view.KartuTixZoo
 import com.example.tixzoo.view.TampilanError
 import com.example.tixzoo.view.TampilanKosong
@@ -34,7 +35,12 @@ fun UlasanScreen(
     viewModel: UlasanViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     Scaffold(
-        topBar = { AppBarTixZoo(judul = stringResource(R.string.judul_ulasan)) },
+        topBar = {
+            AppBarTixZoo(
+                judul = stringResource(R.string.judul_ulasan),
+                aksi = { IkonLogout() }
+            )
+        },
         containerColor = Krem,
         contentWindowInsets = WindowInsets(0, 0, 0, 0)
     ) { innerPadding ->
