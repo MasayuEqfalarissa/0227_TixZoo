@@ -105,7 +105,7 @@ fun KelolaTiketScreen(
         ) {
             // Tanggal untuk melihat sisa kuota
             FieldTanggal(
-                label = stringResource(R.string.label_tanggal_kunjungan),
+                label = stringResource(R.string.label_cek_kuota),
                 tanggal = viewModel.tanggalDipilih,
                 onKlik = { tampilDatePicker = true }
             )
