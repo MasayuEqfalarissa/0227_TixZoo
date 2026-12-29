@@ -31,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import com.example.tixzoo.R
 import com.example.tixzoo.ui.theme.*
 import com.example.tixzoo.view.AppBarTixZoo
+import com.example.tixzoo.view.IkonLogout
 import com.example.tixzoo.view.KartuTixZoo
 
 
@@ -74,6 +75,8 @@ fun HomeAdminScreen(
                             tint = HijauTua
                         )
                     }
+                    // Ikon logout
+                    IkonLogout()
                 }
             )
         },
