@@ -51,7 +51,7 @@ class ProfilViewModel(
         if (profilUiState !is UiState.Loading) profilUiState = UiState.Idle
     }
 
-    //  Ubah profil sesuai role
+    // Ubah profil sesuai role
     fun simpanProfil() {
         if (profilUiState is UiState.Loading) return
         val nama = formProfil.nama.trim()
@@ -69,6 +69,10 @@ class ProfilViewModel(
                 profilUiState = UiState.Error(PesanUi.Resource(R.string.error_format_email))
                 return
             }
+            if (password.isNotEmpty() && password.length < AuthViewModel.MIN_PASSWORD) {
+                profilUiState = UiState.Error(PesanUi.Resource(R.string.error_password_pendek))
+                return
+            }
             UpdateProfileRequest(
                 email = email.ifEmpty { null },
                 password = password.ifEmpty { null }
@@ -79,8 +83,16 @@ class ProfilViewModel(
                 profilUiState = UiState.Error(PesanUi.Resource(R.string.error_profil_kosong_pengunjung))
                 return
             }
+            if (nama.isNotEmpty() && !AuthViewModel.FORMAT_NAMA.matches(nama)) {
+                profilUiState = UiState.Error(PesanUi.Resource(R.string.error_format_nama))
+                return
+            }
             if (noTelepon.isNotEmpty() && !AuthViewModel.FORMAT_TELEPON.matches(noTelepon)) {
                 profilUiState = UiState.Error(PesanUi.Resource(R.string.error_format_telepon))
+                return
+            }
+            if (password.isNotEmpty() && password.length < AuthViewModel.MIN_PASSWORD) {
+                profilUiState = UiState.Error(PesanUi.Resource(R.string.error_password_pendek))
                 return
             }
             UpdateProfileRequest(
