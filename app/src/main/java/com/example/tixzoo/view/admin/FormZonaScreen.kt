@@ -33,14 +33,13 @@ import com.example.tixzoo.view.KartuTixZoo
 import com.example.tixzoo.view.PesanError
 import com.example.tixzoo.view.TampilanError
 import com.example.tixzoo.view.TampilanLoading
+import com.example.tixzoo.view.TombolBawah
 import com.example.tixzoo.view.TombolKedua
-import com.example.tixzoo.view.TombolUtama
 import com.example.tixzoo.viewmodel.FormSatwa
 import com.example.tixzoo.viewmodel.KelolaZonaViewModel
 import com.example.tixzoo.viewmodel.PenyediaViewModel
 import com.example.tixzoo.viewmodel.UiState
 import com.example.tixzoo.viewmodel.teks
-
 
 private const val BARIS_DESKRIPSI = 3
 private const val BARIS_DESKRIPSI_SATWA = 2
@@ -55,6 +54,7 @@ fun FormZonaScreen(
 ) {
     val context = LocalContext.current
     val simpanUiState = viewModel.simpanUiState
+    val muatState = viewModel.muatFormUiState
 
     // Form disiapkan sekali saja
     var sudahDisiapkan by rememberSaveable { mutableStateOf(false) }
@@ -81,18 +81,26 @@ fun FormZonaScreen(
                 onKembali = onKembali
             )
         },
+        bottomBar = {
+            if (muatState !is UiState.Loading && muatState !is UiState.Error) {
+                TombolBawah(
+                    teks = stringResource(R.string.btn_simpan),
+                    onClick = { viewModel.simpan() },
+                    sedangMemuat = simpanUiState is UiState.Loading
+                )
+            }
+        },
         containerColor = Krem,
         contentWindowInsets = WindowInsets(0, 0, 0, 0)
     ) { innerPadding ->
-        when (val muatState = viewModel.muatFormUiState) {
-
+        when (muatState) {
+            // Mode ubah: data zona sedang dimuat / gagal dimuat
             is UiState.Loading -> TampilanLoading(modifier = Modifier.padding(innerPadding))
             is UiState.Error -> TampilanError(
                 pesan = muatState.pesan.teks(),
                 onCobaLagi = { zoneId?.let { viewModel.mulaiUbah(it) } },
                 modifier = Modifier.padding(innerPadding)
             )
-
             else -> IsiFormZona(
                 viewModel = viewModel,
                 simpanUiState = simpanUiState,
@@ -101,7 +109,6 @@ fun FormZonaScreen(
         }
     }
 }
-
 
 @Composable
 private fun IsiFormZona(
@@ -136,7 +143,8 @@ private fun IsiFormZona(
         InputTeks(
             nilai = form.jamOperasional,
             onUbah = { viewModel.ubahForm(form.copy(jamOperasional = it)) },
-            label = stringResource(R.string.label_jam_operasional)
+            label = stringResource(R.string.label_jam_operasional),
+            hint = stringResource(R.string.hint_jam_operasional)
         )
         Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
         InputTeks(
@@ -171,14 +179,6 @@ private fun IsiFormZona(
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
             PesanError(pesan = simpanUiState.pesan.teks())
         }
-
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
-        TombolUtama(
-            teks = stringResource(R.string.btn_simpan),
-            onClick = { viewModel.simpan() },
-            sedangMemuat = simpanUiState is UiState.Loading
-        )
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
     }
 }
 
