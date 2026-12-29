@@ -28,7 +28,7 @@ import com.example.tixzoo.view.KartuTixZoo
 import com.example.tixzoo.view.PesanError
 import com.example.tixzoo.view.TampilanError
 import com.example.tixzoo.view.TampilanLoading
-import com.example.tixzoo.view.TombolUtama
+import com.example.tixzoo.view.TombolBawah
 import com.example.tixzoo.view.namaJenisTiket
 import com.example.tixzoo.viewmodel.PenyediaViewModel
 import com.example.tixzoo.viewmodel.PesananViewModel
@@ -45,6 +45,7 @@ fun PembayaranScreen(
 ) {
     val context = LocalContext.current
     val bayarUiState = viewModel.bayarUiState
+    val detailState = viewModel.detailUiState
 
     // Memuat detail pesanan saat halaman dibuka
     LaunchedEffect(bookingId) {
@@ -65,12 +66,22 @@ fun PembayaranScreen(
 
     Scaffold(
         topBar = { AppBarTixZoo(judul = stringResource(R.string.judul_pembayaran), onKembali = onKembali) },
+        bottomBar = {
+            // Tombol bayar di bawah
+            if (detailState is UiState.Success) {
+                TombolBawah(
+                    teks = stringResource(R.string.btn_bayar_sekarang),
+                    onClick = { viewModel.bayar(bookingId) },
+                    sedangMemuat = bayarUiState is UiState.Loading,
+                    aktif = PesananViewModel.bisaBayar(detailState.data)
+                )
+            }
+        },
         containerColor = Krem,
         contentWindowInsets = WindowInsets(0, 0, 0, 0)
     ) { innerPadding ->
-        when (val detailState = viewModel.detailUiState) {
+        when (detailState) {
             is UiState.Success -> {
-                val booking = detailState.data
                 Column(
                     modifier = Modifier
                         .padding(innerPadding)
@@ -78,7 +89,7 @@ fun PembayaranScreen(
                         .verticalScroll(rememberScrollState())
                         .padding(dimensionResource(R.dimen.padding_layar))
                 ) {
-                    RingkasanPesanan(booking = booking)
+                    RingkasanPesanan(booking = detailState.data)
                     Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_section)))
 
                     // Petunjuk pembayaran
@@ -93,14 +104,6 @@ fun PembayaranScreen(
                         Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_item)))
                         PesanError(pesan = bayarUiState.pesan.teks())
                     }
-
-                    Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_besar)))
-                    TombolUtama(
-                        teks = stringResource(R.string.btn_bayar_sekarang),
-                        onClick = { viewModel.bayar(bookingId) },
-                        sedangMemuat = bayarUiState is UiState.Loading,
-                        aktif = PesananViewModel.bisaBayar(booking)
-                    )
                 }
             }
             is UiState.Error -> TampilanError(
