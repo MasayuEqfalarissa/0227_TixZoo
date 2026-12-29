@@ -50,7 +50,13 @@ import com.example.tixzoo.viewmodel.PesananViewModel
 import com.example.tixzoo.viewmodel.ZonaViewModel
 import com.example.tixzoo.viewmodel.KelolaTiketViewModel
 import androidx.compose.foundation.Image
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.ui.res.painterResource
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.tixzoo.viewmodel.PenyediaViewModel
+import com.example.tixzoo.viewmodel.ProfilViewModel
+import com.example.tixzoo.viewmodel.UiState
 
 private const val STATUS_TERSEDIA = "Tersedia"
 private const val STATUS_KUOTA_HABIS = "Kuota Habis"
@@ -196,6 +202,27 @@ fun TombolKedua(
             Text(text = teks, style = MaterialTheme.typography.labelLarge)
         }
     }
+}
+
+@Composable
+fun TombolBawah(
+    teks: String,
+    onClick: () -> Unit,
+    sedangMemuat: Boolean = false,
+    aktif: Boolean = true
+) {
+    TombolUtama(
+        teks = teks,
+        onClick = onClick,
+        sedangMemuat = sedangMemuat,
+        aktif = aktif,
+        modifier = Modifier
+            .imePadding()
+            .padding(
+                horizontal = dimensionResource(R.dimen.padding_layar),
+                vertical = dimensionResource(R.dimen.padding_sedang)
+            )
+    )
 }
 
 // Kolom input teks
@@ -618,4 +645,42 @@ fun namaJenisTiket(jenis: String): String = when (jenis) {
     KelolaTiketViewModel.JENIS_ANAK -> stringResource(R.string.tiket_anak)
     KelolaTiketViewModel.JENIS_DEWASA -> stringResource(R.string.tiket_dewasa)
     else -> jenis
+}
+
+@Composable
+fun IkonLogout(
+    viewModel: ProfilViewModel = viewModel(factory = PenyediaViewModel.Factory)
+) {
+    var tampilDialog by rememberSaveable { mutableStateOf(false) }
+    val sedangLogout = viewModel.logoutUiState is UiState.Loading
+
+    IconButton(onClick = { tampilDialog = true }, enabled = !sedangLogout) {
+        if (sedangLogout) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(dimensionResource(R.dimen.ukuran_ikon)),
+                color = MerahError,
+                strokeWidth = dimensionResource(R.dimen.garis_tebal)
+            )
+        } else {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.Logout,
+                contentDescription = stringResource(R.string.btn_logout),
+                tint = MerahError
+            )
+        }
+    }
+
+    // Konfirmasi logout
+    if (tampilDialog) {
+        DialogKonfirmasi(
+            judul = stringResource(R.string.judul_konfirmasi_logout),
+            pesan = stringResource(R.string.pesan_konfirmasi_logout),
+            onYa = {
+                tampilDialog = false
+                viewModel.logout()
+            },
+            onBatal = { tampilDialog = false },
+            warnaYa = MerahError
+        )
+    }
 }
