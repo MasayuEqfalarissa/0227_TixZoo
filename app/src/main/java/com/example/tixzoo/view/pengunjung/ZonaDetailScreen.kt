@@ -56,6 +56,7 @@ private const val BARIS_ULASAN = 3
 fun ZonaDetailScreen(
     zoneId: Int,
     onKembali: () -> Unit,
+    tampilkanFormUlasan: Boolean = true,
     viewModel: ZonaViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     val context = LocalContext.current
@@ -101,20 +102,22 @@ fun ZonaDetailScreen(
                         }
                     }
 
-                    // Form rating & ulasan
-                    item {
-                        FormUlasanZona(
-                            rating = viewModel.formUlasan.rating,
-                            komentar = viewModel.formUlasan.komentar,
-                            onUbahRating = {
-                                viewModel.ubahFormUlasan(viewModel.formUlasan.copy(rating = it))
-                            },
-                            onUbahKomentar = {
-                                viewModel.ubahFormUlasan(viewModel.formUlasan.copy(komentar = it))
-                            },
-                            onKirim = { viewModel.kirimUlasan(zoneId) },
-                            uiState = kirimUiState
-                        )
+                    // Form rating & ulasan (hanya untuk pengunjung)
+                    if (tampilkanFormUlasan) {
+                        item {
+                            FormUlasanZona(
+                                rating = viewModel.formUlasan.rating,
+                                komentar = viewModel.formUlasan.komentar,
+                                onUbahRating = {
+                                    viewModel.ubahFormUlasan(viewModel.formUlasan.copy(rating = it))
+                                },
+                                onUbahKomentar = {
+                                    viewModel.ubahFormUlasan(viewModel.formUlasan.copy(komentar = it))
+                                },
+                                onKirim = { viewModel.kirimUlasan(zoneId) },
+                                uiState = kirimUiState
+                            )
+                        }
                     }
 
                     // Daftar ulasan pengunjung
