@@ -39,6 +39,7 @@ import com.example.tixzoo.R
 import com.example.tixzoo.modeldata.Zone
 import com.example.tixzoo.ui.theme.*
 import com.example.tixzoo.utils.FormatUtils
+import com.example.tixzoo.view.IkonLogout
 import com.example.tixzoo.view.JudulBagian
 import com.example.tixzoo.view.KartuTixZoo
 import com.example.tixzoo.view.TombolKedua
@@ -113,6 +114,7 @@ fun HomePengunjungScreen(
                     tint = HijauTua
                 )
             }
+            IkonLogout()
         }
         Spacer(modifier = Modifier.height(dimensionResource(R.dimen.jarak_section)))
 
