@@ -67,6 +67,11 @@ object RuteTransaksi
 @Serializable
 object RuteUlasanAdmin
 
+// Detail zona untuk admin (tanpa form ulasan)
+@Serializable
+data class RuteDetailZonaAdmin(val zoneId: Int)
+
+
 // Form tambah zona
 @Serializable
 object RuteTambahZona
