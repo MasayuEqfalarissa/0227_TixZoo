@@ -272,7 +272,8 @@ fun AppNavigation(
             composable<RuteKelolaZona> {
                 KelolaZonaScreen(
                     onTambahZona = { navController.navigate(RuteTambahZona) },
-                    onUbahZona = { navController.navigate(RuteUbahZona(it)) }
+                    onUbahZona = { navController.navigate(RuteUbahZona(it)) },
+                    onLihatZona = { navController.navigate(RuteDetailZonaAdmin(it)) }
                 )
             }
 
@@ -292,6 +293,14 @@ fun AppNavigation(
             }
 
             // Halaman lanjutan admin
+            composable<RuteDetailZonaAdmin> { entri ->
+                val rute = entri.toRoute<RuteDetailZonaAdmin>()
+                ZonaDetailScreen(
+                    zoneId = rute.zoneId,
+                    onKembali = kembali,
+                    tampilkanFormUlasan = false
+                )
+            }
 
             composable<RuteTambahZona> {
                 FormZonaScreen(zoneId = null, onKembali = kembali, onTersimpan = kembali)
