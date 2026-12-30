@@ -83,3 +83,16 @@ Di Week 14 saya lanjut mengerjakan aplikasi Android **TixZoo**, mulai dari repos
 - Revisi tampilan halaman selamat datang (57e230f, f8b6333), logo TixZoo (ecd34bb, 56a642b), halaman Panduan (8ef04d5), Login (53e42de), Registrasi (4d7fc2f), Manajemen Zona (8af6b09), dan Manajemen Tiket (1bb096c).
 
 
+## Minggu 7
+### Ringkasan Week 15 (29-12-2026 - 30-12-2026)
+Di Week 15 saya melakukan revisi tampilan, menambahkan fitur admin yang belum ada, dan menambahkan validasi input pada aplikasi Android **TixZoo**.
+
+- Menambahkan komponen **TombolBawah** dan **IkonLogout** (0f720a6).
+- Revisi tampilan Pembayaran (014f0fb), Profil (6985505), Form Zona (f50a975), dan Form Tiket (b220adb), tombol utama ada di bagian bawah layar.
+- Menambahkan ikon logout di Beranda Pengunjung (e2b41b2), Beranda Admin (0184eb5), Detail Pesanan (4a1e78d), dan Ulasan admin (2e54155).
+- Mengubah label tanggal di Manajemen Tiket menjadi Cek Sisa Kuota per Tanggal (cfb9701).
+- Menambahkan fitur **pencarian zona** berdasarkan nama pada Manajemen Zona admin (9a582d7, 249b1f5).
+- Menambahkan halaman **detail zona untuk admin** tanpa form ulasan (0b9ec92, ec94f21, 1719a04).
+- Menambahkan validasi nama hanya huruf dan spasi serta password minimal 3 karakter pada registrasi dan profil (76642fb, f5f3061, cf03ad2, 7908c8b).
+- Menambahkan validasi nama dan password pada registrasi serta validasi nama zona, nama satwa, dan format jam operasional di backend (b4c3406).
+
